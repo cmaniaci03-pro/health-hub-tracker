@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/"
+title = "FitLife — Health Tracker"
+version = "1.0.0"
+id = "artifacts/health-app"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+name = "expo"
+paths = [ "/" ]
+localPort = 24580
+
+[services.development]
+run = "pnpm --filter @workspace/health-app run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/health-app", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/health-app", "run", "serve" ]
+
+[services.env]
+PORT = "24580"
+BASE_PATH = "/"
